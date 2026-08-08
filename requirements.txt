@@ -1,0 +1,6 @@
+fastapi==0.139.0
+lpips==0.1.4
+numpy==2.5.0
+pillow==12.2.0
+plyfile==1.1.4
+uvicorn[standard]==0.49.0

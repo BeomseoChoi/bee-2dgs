@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Bee 2DGS Training Log Viewer</title>
+	<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+	<script src="/training_log_viewer.js" defer></script>
+	<style>
+		* { box-sizing: border-box; }
+		html, body { margin: 0; min-height: 100%; background: #0d0f12; color: #ddd; font-family: sans-serif; }
+		body { padding: 12px; }
+		#dashboard { max-width: 1920px; margin: 0 auto; }
+		#header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+		#header-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+		#title { margin: 0; font-size: 20px; font-weight: 600; }
+		#iteration { color: #888f99; font-size: 13px; }
+		#connection { display: flex; align-items: center; gap: 7px; color: #9aa1aa; font-size: 12px; }
+		#connection-dot { width: 8px; height: 8px; border-radius: 50%; background: #777; }
+		#connection.live #connection-dot { background: #56d364; }
+		#connection.error #connection-dot { background: #f85149; }
+		#log-path { max-width: 45vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		#summary { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
+		.summary-card, .panel { background: #15181d; border: 1px solid #262b32; border-radius: 6px; }
+		.summary-card { padding: 9px 11px; min-width: 0; }
+		.summary-label { color: #858c96; font-size: 10px; margin-bottom: 4px; }
+		.summary-value { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.summary-unit { color: #858c96; font-size: 10px; font-weight: 400; margin-left: 2px; }
+		#grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+		.panel { overflow: hidden; min-width: 0; }
+		.panel.span-6 { grid-column: span 6; }
+		.panel.span-4 { grid-column: span 4; }
+		.panel-header { height: 34px; padding: 0 11px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #262b32; }
+		.panel-title { font-size: 12px; font-weight: 600; }
+		.panel-note { color: #747c86; font-size: 10px; }
+		.chart { width: 100%; height: 220px; }
+		.quality-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.quality-grid > div:not(:last-child) { border-right: 1px solid #262b32; }
+		.quality-chart { width: 100%; height: 220px; }
+		#error { display: none; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #6e2a2a; border-radius: 6px; background: #301717; color: #ffb4b4; font-size: 12px; white-space: pre-wrap; }
+		@media (max-width: 1300px) {
+			#summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+			.panel.span-6, .panel.span-4 { grid-column: span 12; }
+		}
+		@media (max-width: 700px) {
+			body { padding: 7px; }
+			#summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			#header { align-items: flex-start; }
+			#log-path { display: none; }
+			.quality-grid { grid-template-columns: 1fr; }
+			.quality-grid > div:not(:last-child) { border-right: 0; border-bottom: 1px solid #262b32; }
+		}
+	</style>
+</head>
+
+<body>
+	<div id="dashboard">
+		<div id="header">
+			<div id="header-left">
+				<h1 id="title">2DGS Training</h1>
+				<span id="iteration">iteration -</span>
+			</div>
+			<div id="connection">
+				<span id="connection-dot"></span>
+				<span id="connection-text">Connecting...</span>
+				<span id="log-path"></span>
+			</div>
+		</div>
+
+		<div id="error"></div>
+
+		<div id="summary">
+			<div class="summary-card"><div class="summary-label">Iteration</div><div id="summary-iteration" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">Gaussians</div><div id="summary-n" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">SH degree</div><div id="summary-sh" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">Total loss</div><div id="summary-loss" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">PSNR</div><div id="summary-psnr" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">DSSIM</div><div id="summary-dssim" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">LPIPS</div><div id="summary-lpips" class="summary-value">-</div></div>
+			<div class="summary-card"><div class="summary-label">Iteration time</div><div id="summary-time" class="summary-value">-</div></div>
+		</div>
+
+		<div id="grid">
+			<section class="panel span-6">
+				<div class="panel-header"><span class="panel-title">Loss</span><span class="panel-note">raw + weighted components</span></div>
+				<div id="loss-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-6">
+				<div class="panel-header"><span class="panel-title">Quality</span><span class="panel-note">PSNR ↑ · DSSIM ↓ · LPIPS ↓</span></div>
+				<div class="quality-grid">
+					<div id="psnr-chart" class="quality-chart"></div>
+					<div id="dssim-chart" class="quality-chart"></div>
+					<div id="lpips-chart" class="quality-chart"></div>
+				</div>
+			</section>
+
+			<section class="panel span-6">
+				<div class="panel-header"><span class="panel-title">Gaussian population</span><span class="panel-note">◆ densification</span></div>
+				<div id="gaussian-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-6">
+				<div class="panel-header"><span class="panel-title">Gradient norm</span><span class="panel-note">global norm per parameter</span></div>
+				<div id="gradient-norm-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-4">
+				<div class="panel-header"><span class="panel-title">Gradient / parameter</span><span class="panel-note">relative magnitude</span></div>
+				<div id="relative-gradient-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-4">
+				<div class="panel-header"><span class="panel-title">Gradient activity</span><span class="panel-note">active Gaussian rows</span></div>
+				<div id="gradient-activity-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-4">
+				<div class="panel-header"><span class="panel-title">Learning rate</span><span class="panel-note">optimizer groups</span></div>
+				<div id="lr-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-4">
+				<div class="panel-header"><span class="panel-title">SH degree</span><span class="panel-note">active degree</span></div>
+				<div id="sh-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-4">
+				<div class="panel-header"><span class="panel-title">Timing</span><span class="panel-note">iteration + diagnostics</span></div>
+				<div id="timing-chart" class="chart"></div>
+			</section>
+
+			<section class="panel span-4">
+				<div class="panel-header"><span class="panel-title">CUDA memory</span><span class="panel-note">GiB</span></div>
+				<div id="memory-chart" class="chart"></div>
+			</section>
+		</div>
+	</div>
+</body>
+
+</html>

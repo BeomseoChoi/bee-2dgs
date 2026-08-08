@@ -1,0 +1,159 @@
+workspace = "."
+output = "outputs"
+
+[run]
+name = "2dgs"
+seed = 123
+
+[dataset]
+dir_name = "dataset"
+use = "scan24"
+
+[dataset.split]
+strategy = "llffhold"
+ordering = "image_name"
+hold = 8
+remainder = 0
+train_ratio = 0.8
+seed = 123
+
+[dataset.garden]
+dir_name = "360_v2/garden"
+metadata = "mipnerf360_garden.json"
+
+[dataset.scan24]
+dir_name = "dtu/DTU/scan24"
+metadata = "dtu_scan24.json"
+
+[dataset.scan55]
+dir_name = "dtu/DTU/scan55"
+metadata = "dtu_scan55.json"
+
+[dataset.south_building]
+dir_name = "south-building"
+metadata = "south_building.json"
+
+[settings.raster]
+width = 800
+height = 600
+channels = 3
+tile_width = 16
+tile_height = 16
+max_sh_degree = 3
+active_sh_degree = 0
+alpha_max = 0.999
+epsilon_alpha = 0.00392156862
+minimum_transmittance = 0.0001
+support_tau = 9.0
+near_plane = 0.0001
+filter_sigma = 0.70710678118
+epsilon_denominator = 0.0001
+inverse_filter_sigma_squared = 2.0
+opacity_is_logit = true
+retain_workspace = true
+
+[settings.gaussian]
+init_opacity = 0.1
+use_knn = true
+k = 16
+
+[train]
+background = [
+    1.0,
+    1.0,
+    1.0,
+]
+camera_batch_size = 1
+cache_images_on_gpu = false
+init_frustum_culling = true
+gradient_clip_norm = 1000.0
+
+log_stats = true
+show_stats = true
+show_viewer = true
+initial_eye= [0.9866496678971549, 1.9023268788783896, -0.8061214765704872]
+initial_target= [0.5278928580526738, 1.0823273837738863, -0.4637089221136982]
+initial_up= [0.07513104094577173, -0.37843552005883996, -0.9225735113497462]
+fov_y_deg = 22.7866
+
+[densification]
+use="custom"
+
+[densification.custom]
+do_clone = false
+do_split = true
+densify_from_iter = 500
+densify_until_iter = 100000
+densification_interval = 100
+densify_fraction = 1
+opacity_reset_interval = 30
+opacity_decay_ratio = 0.9
+percent_dense = 0.01
+split_children = 20
+split_scale_divisor = 1.6
+opacity_cull = 0.005
+prune_by_screen_size_from_iter = 1000
+prune_by_screen_size_interval = 1
+max_world_scale_fraction = 0.03
+max_screen_size = 60.0
+max_new_gaussians_per_event = 30000
+max_gaussians = 500000
+ndc_grad_threshold = 0.0002
+
+[optimizer]
+use = "_2dgs"
+
+[optimizer._2dgs.xyz]
+name = "adam"
+lr_init = 1.6e-05
+lr_final = 1.6e-07
+
+[optimizer._2dgs.quat]
+name = "adam"
+lr_init = 0.001
+lr_final = 1e-05
+
+[optimizer._2dgs.log_scale]
+name = "adam"
+lr_init = 0.0001
+lr_final = 1e-05
+
+[optimizer._2dgs.sh]
+name = "adam"
+lr_init = 0.005
+lr_final = 0.0005
+
+[optimizer._2dgs.opacity]
+name = "adam"
+lr_init = 0.05
+lr_final = 0.001
+
+[iteration]
+steps = 30000
+log_every = 100
+save_every = 500
+
+[loss]
+lambda_dssim = 0.3
+lambda_dist = 2
+lambda_normal = 0.5
+dist_start_at = 20000
+normal_start_at = 20000
+
+
+[test]
+checkpoint = ""
+save_images = true
+compute_lpips = true
+
+[data_viewer]
+show = true
+ip = "0.0.0.0"
+port = 8080
+checkpoint = ""
+max_gaussians = 0
+jpeg_quality = 90
+
+[diagnostics]
+flush_every = 100
+

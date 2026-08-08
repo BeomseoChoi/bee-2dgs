@@ -1,0 +1,27 @@
+services:
+  research:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      args:
+        HOST_UID: "${HOST_UID:-1000}"
+        HOST_GID: "${HOST_GID:-1000}"
+
+    container_name: research
+    working_dir: /workspace
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+
+    volumes:
+      - ..:/workspace
+
+    ports:
+      - "8080:8080"
+      - "8090:8090"
+      - "8091:8091"
+
+    gpus: all
+    ipc: host
+    tty: true
+    stdin_open: true
+
+    command: ["bash", "/workspace/.docker/scripts/dev-entrypoint.sh"]

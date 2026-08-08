@@ -1,0 +1,12 @@
+.git/
+.venv/
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+*.so
+build/
+dataset/
+outputs/
+.config
+.env

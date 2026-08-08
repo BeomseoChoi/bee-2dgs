@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Native/CUDA build artifacts
+build/
+*.so
+*.o
+
+# Project runtime data
+outputs/
+dataset/
+bee/2dgs/config/cached.toml
+
+# Local/editor settings
+.config
+.env
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

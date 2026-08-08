@@ -1,0 +1,271 @@
+{
+  "version": 2,
+  "id": "dtu_scan24",
+  "dataset": {
+    "key": "scan24",
+    "format": "colmap",
+    "relative_path": "dtu/DTU/scan24"
+  },
+  "generation": {
+    "strategy": "llffhold",
+    "ordering": "image_name",
+    "hold": 8,
+    "remainder": 0
+  },
+  "counts": {
+    "total": 49,
+    "train": 42,
+    "test": 7
+  },
+  "split": {
+    "train": [
+      {
+        "image_name": "0001",
+        "image_id": 2,
+        "relative_path": "images/0001.png"
+      },
+      {
+        "image_name": "0002",
+        "image_id": 3,
+        "relative_path": "images/0002.png"
+      },
+      {
+        "image_name": "0003",
+        "image_id": 4,
+        "relative_path": "images/0003.png"
+      },
+      {
+        "image_name": "0004",
+        "image_id": 5,
+        "relative_path": "images/0004.png"
+      },
+      {
+        "image_name": "0005",
+        "image_id": 6,
+        "relative_path": "images/0005.png"
+      },
+      {
+        "image_name": "0006",
+        "image_id": 7,
+        "relative_path": "images/0006.png"
+      },
+      {
+        "image_name": "0007",
+        "image_id": 8,
+        "relative_path": "images/0007.png"
+      },
+      {
+        "image_name": "0009",
+        "image_id": 10,
+        "relative_path": "images/0009.png"
+      },
+      {
+        "image_name": "0010",
+        "image_id": 11,
+        "relative_path": "images/0010.png"
+      },
+      {
+        "image_name": "0011",
+        "image_id": 12,
+        "relative_path": "images/0011.png"
+      },
+      {
+        "image_name": "0012",
+        "image_id": 13,
+        "relative_path": "images/0012.png"
+      },
+      {
+        "image_name": "0013",
+        "image_id": 14,
+        "relative_path": "images/0013.png"
+      },
+      {
+        "image_name": "0014",
+        "image_id": 15,
+        "relative_path": "images/0014.png"
+      },
+      {
+        "image_name": "0015",
+        "image_id": 16,
+        "relative_path": "images/0015.png"
+      },
+      {
+        "image_name": "0017",
+        "image_id": 18,
+        "relative_path": "images/0017.png"
+      },
+      {
+        "image_name": "0018",
+        "image_id": 19,
+        "relative_path": "images/0018.png"
+      },
+      {
+        "image_name": "0019",
+        "image_id": 20,
+        "relative_path": "images/0019.png"
+      },
+      {
+        "image_name": "0020",
+        "image_id": 21,
+        "relative_path": "images/0020.png"
+      },
+      {
+        "image_name": "0021",
+        "image_id": 22,
+        "relative_path": "images/0021.png"
+      },
+      {
+        "image_name": "0022",
+        "image_id": 23,
+        "relative_path": "images/0022.png"
+      },
+      {
+        "image_name": "0023",
+        "image_id": 24,
+        "relative_path": "images/0023.png"
+      },
+      {
+        "image_name": "0025",
+        "image_id": 26,
+        "relative_path": "images/0025.png"
+      },
+      {
+        "image_name": "0026",
+        "image_id": 27,
+        "relative_path": "images/0026.png"
+      },
+      {
+        "image_name": "0027",
+        "image_id": 28,
+        "relative_path": "images/0027.png"
+      },
+      {
+        "image_name": "0028",
+        "image_id": 29,
+        "relative_path": "images/0028.png"
+      },
+      {
+        "image_name": "0029",
+        "image_id": 30,
+        "relative_path": "images/0029.png"
+      },
+      {
+        "image_name": "0030",
+        "image_id": 31,
+        "relative_path": "images/0030.png"
+      },
+      {
+        "image_name": "0031",
+        "image_id": 32,
+        "relative_path": "images/0031.png"
+      },
+      {
+        "image_name": "0033",
+        "image_id": 34,
+        "relative_path": "images/0033.png"
+      },
+      {
+        "image_name": "0034",
+        "image_id": 35,
+        "relative_path": "images/0034.png"
+      },
+      {
+        "image_name": "0035",
+        "image_id": 36,
+        "relative_path": "images/0035.png"
+      },
+      {
+        "image_name": "0036",
+        "image_id": 37,
+        "relative_path": "images/0036.png"
+      },
+      {
+        "image_name": "0037",
+        "image_id": 38,
+        "relative_path": "images/0037.png"
+      },
+      {
+        "image_name": "0038",
+        "image_id": 39,
+        "relative_path": "images/0038.png"
+      },
+      {
+        "image_name": "0039",
+        "image_id": 40,
+        "relative_path": "images/0039.png"
+      },
+      {
+        "image_name": "0041",
+        "image_id": 42,
+        "relative_path": "images/0041.png"
+      },
+      {
+        "image_name": "0042",
+        "image_id": 43,
+        "relative_path": "images/0042.png"
+      },
+      {
+        "image_name": "0043",
+        "image_id": 44,
+        "relative_path": "images/0043.png"
+      },
+      {
+        "image_name": "0044",
+        "image_id": 45,
+        "relative_path": "images/0044.png"
+      },
+      {
+        "image_name": "0045",
+        "image_id": 46,
+        "relative_path": "images/0045.png"
+      },
+      {
+        "image_name": "0046",
+        "image_id": 47,
+        "relative_path": "images/0046.png"
+      },
+      {
+        "image_name": "0047",
+        "image_id": 48,
+        "relative_path": "images/0047.png"
+      }
+    ],
+    "test": [
+      {
+        "image_name": "0000",
+        "image_id": 1,
+        "relative_path": "images/0000.png"
+      },
+      {
+        "image_name": "0008",
+        "image_id": 9,
+        "relative_path": "images/0008.png"
+      },
+      {
+        "image_name": "0016",
+        "image_id": 17,
+        "relative_path": "images/0016.png"
+      },
+      {
+        "image_name": "0024",
+        "image_id": 25,
+        "relative_path": "images/0024.png"
+      },
+      {
+        "image_name": "0032",
+        "image_id": 33,
+        "relative_path": "images/0032.png"
+      },
+      {
+        "image_name": "0040",
+        "image_id": 41,
+        "relative_path": "images/0040.png"
+      },
+      {
+        "image_name": "0048",
+        "image_id": 49,
+        "relative_path": "images/0048.png"
+      }
+    ]
+  }
+}
